@@ -1,0 +1,558 @@
+
+
+
+/* ==========================================
+   1. CSS RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   2. GENERAL PAGE STYLING
+========================================== */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8fbff;
+
+    background-image: url("../assets/images/taskflow-bg-3.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    line-height: 1.4;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    border: none;
+    transition: 0.3s;
+}
+
+
+/* ==========================================
+   3. HEADER AND NAVIGATION
+========================================== */
+
+header {
+    background-color: rgba(39, 39, 37, 0.96);
+    padding: 30px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+header h1 {
+    color: #2563eb;
+    font-size: 60px;
+}
+
+header > p {
+    color: brawn;
+    margin-bottom: 25px;
+}
+
+
+/* Navigation menu */
+
+header nav {
+    width: 100%;
+    margin-top: 20px;
+}
+
+header nav ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    list-style: none;
+    gap: 10px;
+}
+
+header nav li {
+    flex: 1;
+    text-align: center;
+}
+
+header nav a {
+    display: block;
+    padding: 12px 8px;
+
+    color: blue;
+    font-weight: bold;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+header nav a:hover {
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+}
+
+
+/* User Profile */
+
+header section {
+    background-color: #eff6ff;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+header section h2 {
+    font-size: 18px;
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+header section p {
+    color: #64748b;
+    margin: 5px 0;
+}
+
+
+/* ==========================================
+   4. MAIN CONTENT
+========================================== */
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+main > section {
+    background-color: rgba(255, 255, 255, 0.96);
+    padding: 20px;
+    margin-bottom: 30px;
+
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+main > section > h2 {
+    color: #2563eb;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+main > section > p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   5. DASHBOARD OVERVIEW
+========================================== */
+
+#dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+#dashboard h2,
+#dashboard > p {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+#dashboard article {
+    background-color: #eff6ff;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    transition: 0.3s;
+}
+
+#dashboard article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+#dashboard article h3 {
+    font-size: 15px;
+    color: #64748b;
+}
+
+#dashboard article p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+    margin-top: 8px;
+}
+
+
+/* ==========================================
+   6. CREATE NEW TASK FORM
+========================================== */
+
+#add-task fieldset {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+#add-task legend {
+    color: #2563eb;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+#add-task label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+#add-task input:not([type="checkbox"]),
+#add-task textarea,
+#add-task select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+#add-task textarea {
+    resize: vertical;
+}
+
+#add-task input:focus,
+#add-task textarea:focus,
+#add-task select:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
+}
+
+#add-task input[type="checkbox"] {
+    accent-color: #2563eb;
+    margin-top: 18px;
+}
+
+#add-task label[for="reminder"] {
+    display: inline;
+    margin-left: 5px;
+}
+
+#add-task button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#add-task button:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* ==========================================
+   7. MY TASKS TABLE
+========================================== */
+
+#tasks {
+    overflow-x: auto;
+}
+
+#tasks table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#tasks th,
+#tasks td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #e2e8f0;
+}
+
+#tasks th {
+    background-color: #2563eb;
+    color: white;
+}
+
+#tasks tbody tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+#tasks tbody tr:hover {
+    background-color: #dbeafe;
+}
+
+#tasks td button {
+    padding: 7px 12px;
+    margin: 3px;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: white;
+}
+
+#tasks td button:hover {
+    background-color: #1d4ed8;
+}
+
+#tasks input[type="checkbox"] {
+    accent-color: #16a34a;
+}
+
+
+/* ==========================================
+   8. TASK CATEGORIES
+========================================== */
+
+#categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+#categories h2,
+#categories > p {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+#categories article {
+    background-color: #eff6ff;
+    padding: 20px;
+    border-radius: 12px;
+    border-top: 4px solid #2563eb;
+    transition: 0.3s;
+}
+
+#categories article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+#categories article h3 {
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+#categories article p {
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+#categories article ul {
+    padding-left: 20px;
+}
+
+#categories article li {
+    margin-bottom: 5px;
+}
+
+
+/* ==========================================
+   9. SEARCH AND FILTER
+========================================== */
+
+#search-filter label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+#search-filter input,
+#search-filter select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: white;
+}
+
+#search-filter input:focus,
+#search-filter select:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
+}
+
+#search-filter button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+#search-filter button:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* ==========================================
+   10. ABOUT SECTION
+========================================== */
+
+#about p {
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================
+   11. FOOTER
+========================================== */
+
+footer {
+    background-color: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+footer h2 {
+    color: #60a5fa;
+    font-size: 25px;
+}
+
+footer p {
+    margin-top: 8px;
+    color: #cbd5e1;
+}
+
+footer a {
+    color: #60a5fa;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   12. TABLET RESPONSIVENESS
+   768px and above
+========================================== */
+
+@media screen and (min-width: 768px) {
+
+    header {
+        padding: 25px 40px;
+    }
+
+    header nav ul {
+        gap: 15px;
+    }
+
+    #dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #add-task fieldset {
+        padding: 30px;
+    }
+
+    main {
+        padding: 30px;
+    }
+
+}
+
+
+/* ==========================================
+   13. DESKTOP RESPONSIVENESS
+   1024px and above
+========================================== */
+
+@media screen and (min-width: 1024px) {
+
+    header {
+        padding: 30px 60px;
+    }
+
+    #dashboard {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    #categories {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    main {
+        padding: 40px;
+    }
+
+    main > section {
+        padding: 30px;
+    }
+
+}
+
+
+/* ==========================================
+   14. HOVER AND FOCUS EFFECTS
+========================================== */
+
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline-offset: 3px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+
+/* ==========================================
+   15. SMALL MOBILE NAVIGATION
+========================================== */
+
+@media screen and (max-width: 480px) {
+
+    header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    header nav li {
+        flex: 1 1 40%;
+    }
+
+    header nav a {
+        font-size: 13px;
+        padding: 10px 5px;
+    }
+
+}
